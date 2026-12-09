@@ -74,8 +74,9 @@ export const typography = {
   titleLarge: { fontSize: 30, lineHeight: 36 }, // was 28: adjusted by the ~1.07 mockup scale
 } as const;
 
-export const fontsFamily = {
+export const fontFamily = {
     title:'PlusJakartaSans_700Bold',
     body:'Inter_400Regular',
-    mediumBody:'Inter_500Medium'
+    bodyMedium:'Inter_500Medium',
+    bodySemiBold:'Inter_600SemiBold'
 } as const;

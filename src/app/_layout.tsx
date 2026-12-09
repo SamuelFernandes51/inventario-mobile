@@ -3,8 +3,8 @@ import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
 import { useEffect } from "react";
 import { PlusJakartaSans_700Bold } from "@expo-google-fonts/plus-jakarta-sans";
-import { Inter_400Regular, Inter_500Medium } from "@expo-google-fonts/inter";
-import { colors } from "../theme";
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from "@expo-google-fonts/inter";
+import { colors } from "@/theme";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -13,6 +13,7 @@ export default function RootLayout() {
     PlusJakartaSans_700Bold,
     Inter_400Regular,
     Inter_500Medium,
+    Inter_600SemiBold
   });
 
   useEffect(() => {
