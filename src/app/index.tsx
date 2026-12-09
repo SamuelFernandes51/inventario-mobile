@@ -1,10 +1,26 @@
 import { StyleSheet, Text, View } from "react-native";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { Screen } from "@/components/ui/Screen";
 import { Button } from "@/components/ui/Button";
 import { colors, fontFamily, spacing, typography } from "@/theme";
+import { Pressable } from "react-native";
+import Entypo from '@expo/vector-icons/Entypo';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import Octicons from '@expo/vector-icons/Octicons';
 
 export default function LandingScreen() {
+
+  const router = useRouter()
+
+  function fazerlogin () {
+    router.replace('/login')
+
+  }
+
+  function fazerCadastro () {
+    router.replace('/signup')
+  }
+
   return (
     <Screen>
       {/* Cabeçalho */}
@@ -18,6 +34,33 @@ export default function LandingScreen() {
         </View>
       </View>
 
+        {/* <View style={{flexDirection:'row', alignSelf:'center' }}>
+          <View style={styles.actionButtons}>
+            <Link href="/login" asChild />
+              <Button label="Login" />
+          </View>
+          <View style={styles.actionButtons}>
+            <Link href="/signup" asChild />
+              <Button label="Cadastro" />
+          </View>
+        </View> */}
+
+        <View style={{flexDirection:'row'}}>
+          <Pressable
+          onPress={() => {fazerlogin()}}
+          style={styles.actionButtons}
+          >
+            <Entypo name="login" size={24} color="white" />
+          </Pressable>
+          <Pressable
+          onPress={() => {fazerCadastro()}}
+          style={styles.actionButtons}
+          >
+            <Octicons name="person-add" size={24} color="white" />
+          </Pressable>
+        </View>
+
+
       {/* Hero */}
       <View style={styles.hero}>
         <Text style={styles.heroTitle}>
@@ -27,11 +70,19 @@ export default function LandingScreen() {
           Consulte o patrimônio e acompanhe cada movimentação em um só lugar.
         </Text>
 
+        
+
+        
+
         <View style={styles.actionButtons}>
           <Link href="/assets" asChild>
             <Button label="Ver Equipamentos" />
           </Link>
         </View>
+
+
+        
+
       </View>
     </Screen>
   );
@@ -88,5 +139,10 @@ const styles = StyleSheet.create({
   },
   actionButtons: {
     gap: spacing.md,
+    marginBottom: spacing.lg,
+    marginEnd: spacing.lg,
+    alignSelf: "flex-start",
+    color:"#ffff"
+
   },
 });
