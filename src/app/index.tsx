@@ -63,12 +63,7 @@ export default function LandingScreen() {
 
       {/* Hero */}
       <View style={styles.hero}>
-        <Text style={styles.heroTitle}>
-          Cada equipamento da empresa, <Text style={styles.heroHighlight}>com dono, local e histórico.</Text>
-        </Text>
-        <Text style={styles.heroDescription}>
-          Consulte o patrimônio e acompanhe cada movimentação em um só lugar.
-        </Text>
+  
 
         
 
