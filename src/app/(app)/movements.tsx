@@ -5,7 +5,7 @@ import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Chip } from '@/components/ui/Chip';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { Input } from '@/components/ui/input';
 import { Sheet } from '@/components/ui/Sheet';
 import { ActivityCard } from '@/components/movements/ActivityCard';
 import {
@@ -415,3 +415,4 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
   },
 });
+

@@ -7,7 +7,7 @@ import { Image } from 'expo-image';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { Input } from '@/components/ui/input';
 import { Chip } from '@/components/ui/Chip';
 import { useToast } from '@/components/ui/Toast';
 import { useAsync } from '@/hooks/useAsync';
@@ -448,3 +448,4 @@ const styles = StyleSheet.create({
   hint: { ...typography.label, color: colors.textSecondary },
   permissionText: { ...typography.body, color: colors.textSecondary },
 });
+

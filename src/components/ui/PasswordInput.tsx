@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { colors } from '@/theme';
-import { Input, type InputProps } from '@/components/ui/Input';
+import { Input, type InputProps } from '@/components/ui/input';
 
 type PasswordInputProps = Omit<InputProps, 'rightSlot' | 'secureTextEntry'>;
 
@@ -37,3 +37,4 @@ export function PasswordInput(props: PasswordInputProps) {
 const styles = StyleSheet.create({
   toggle: { padding: 4 },
 });
+

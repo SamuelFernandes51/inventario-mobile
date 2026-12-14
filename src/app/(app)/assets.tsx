@@ -5,7 +5,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { IconButton } from '@/components/ui/IconButton';
-import { Input } from '@/components/ui/Input';
+import { Input } from '@/components/ui/input';
 import { Chip } from '@/components/ui/Chip';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateViews';
 import { AssetCard } from '@/components/assets/AssetCard';
@@ -203,3 +203,4 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
 });
+

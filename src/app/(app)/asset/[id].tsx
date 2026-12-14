@@ -6,7 +6,7 @@ import { Image } from 'expo-image';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { Input } from '@/components/ui/input';
 import { Sheet } from '@/components/ui/Sheet';
 import { StatusBadge, AssetStatusBadge, MovementTypeBadge } from '@/components/ui/StatusBadge';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateViews';
@@ -591,3 +591,4 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
   },
 });
+

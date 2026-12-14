@@ -12,7 +12,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { Screen } from '@/components/ui/Screen';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
-import { Input } from '@/components/ui/Input';
+import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { colors, fontFamily, radius, spacing, typography } from '@/theme';
 import { useAuth } from '@/contexts/AuthContext';
@@ -223,3 +223,4 @@ const styles = StyleSheet.create({
     color: colors.mint,
   },
 });
+
