@@ -4,7 +4,7 @@
     "slug": "inventario-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/inventario_tijuca_icone.png",
     "scheme": "inventariomobile",
     "userInterfaceStyle": "dark",
     "ios": {
@@ -12,16 +12,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#0F1729",
+        "foregroundImage": "./assets/images/inventario_tijuca_icone.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/inventario_tijuca_icone.png"
     },
     "plugins": [
       "expo-router",
@@ -29,11 +27,18 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#0F1729",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "image": "./assets/images/inventario_tijuca_icone.png",
+          "imageWidth": 120
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permita que o Inventário Tijuca acesse suas fotos para anexar a imagem do equipamento.",
+          "cameraPermission": "Permita que o Inventário Tijuca use a câmera para fotografar o equipamento."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
