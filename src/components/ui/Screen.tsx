@@ -1,24 +1,61 @@
-import type { ReactNode } from "react";
-import { ScrollView, StyleProp, StyleSheet, ViewStyle } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, spacing } from "@/theme";
+import type { ReactNode } from 'react';
+import {
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { colors, spacing } from '@/theme';
 
 type ScreenProps = {
   children: ReactNode;
-  style?: ViewStyle
-  contentStyle?: StyleProp<ViewStyle>
+  style?: StyleProp<ViewStyle>;
+  contentStyle?: StyleProp<ViewStyle>;
+  scroll?: boolean;
+  refreshing?: boolean;
+  onRefresh?: () => void;
+  edges?: readonly Edge[];
 };
 
-export function Screen({ children, style, contentStyle }: ScreenProps) {
+const DEFAULT_EDGES: readonly Edge[] = ['top', 'bottom'];
+
+export function Screen({
+  children,
+  style,
+  contentStyle,
+  scroll = true,
+  refreshing = false,
+  onRefresh,
+  edges = DEFAULT_EDGES,
+}: ScreenProps) {
   return (
-    <SafeAreaView edges={["top", "bottom"]} style={[styles.safe, style]}>
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={[styles.content, contentStyle]}
-        showsVerticalScrollIndicator={false}
-      >
-        {children}
-      </ScrollView>
+    <SafeAreaView edges={edges} style={[styles.safe, style]}>
+      {scroll ? (
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={[styles.content, contentStyle]}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            onRefresh ? (
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                tintColor={colors.textSecondary}
+                colors={[colors.primaryFill]}
+                progressBackgroundColor={colors.surface}
+              />
+            ) : undefined
+          }
+        >
+          {children}
+        </ScrollView>
+      ) : (
+        <View style={[styles.content, styles.fill, contentStyle]}>{children}</View>
+      )}
     </SafeAreaView>
   );
 }
@@ -32,4 +69,5 @@ const styles = StyleSheet.create({
     paddingTop: spacing.lg,
     paddingBottom: spacing.xxl,
   },
+  fill: { flex: 1 },
 });

@@ -1,63 +1,80 @@
-import { StyleSheet, Text, View } from "react-native";
-import { Feather } from "@expo/vector-icons";
-import { colors, fontFamily, radius, spacing, typography } from "@/theme";
-
-export type AssetStatus = "in_use" | "maintenance" | "in_stock";
-
-export type Asset = {
-  id: string;
-  name: string;
-  patrimony: string;
-  location: string;
-  status: AssetStatus;
-  type: "laptop" | "monitor" | "desktop" | "periphery";
-};
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Feather from '@expo/vector-icons/Feather';
+import { Image } from 'expo-image';
+import { colors, fontFamily, radius, spacing, typography } from '@/theme';
+import { AssetStatusBadge } from '@/components/ui/StatusBadge';
+import { resolveMediaUrl } from '@/lib/http';
+import { categoryIcon } from '@/lib/assetVisuals';
+import type { Asset } from '@/types/api';
 
 type AssetCardProps = {
   asset: Asset;
+  onPress?: () => void;
 };
 
-const statusConfig: Record<AssetStatus, { label: string; bg: string; text: string }> = {
-  in_use: { label: "Em uso", bg: colors.badgeInUseBg, text: colors.badgeInUseText },
-  maintenance: { label: "Manutenção", bg: colors.badgeMaintenanceBg, text: colors.badgeMaintenanceText },
-  in_stock: { label: "Em estoque", bg: colors.badgeInStockBg, text: colors.badgeInStockText },
-};
-
-export function AssetCard({ asset }: AssetCardProps) {
-  const statusInfo = statusConfig[asset.status];
+export function AssetCard({ asset, onPress }: AssetCardProps) {
+  const picture = resolveMediaUrl(asset.pictureUrl);
 
   return (
-    <View style={styles.card}>
-      <View style={styles.leftContent}>
-        <View style={styles.iconContainer}>
-          <Feather name="monitor" size={20} color={colors.accentIcon} />
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${asset.name}, ${asset.currentSector}, patrimônio ${asset.assetTag}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+    >
+      <View style={styles.iconContainer}>
+        {picture ? (
+          <Image
+            source={{ uri: picture }}
+            style={styles.picture}
+            contentFit="cover"
+            transition={150}
+          />
+        ) : (
+          <Feather
+            name={categoryIcon(asset.category?.name)}
+            size={20}
+            color={colors.accentIcon}
+          />
+        )}
+      </View>
+
+      <View style={styles.infoContainer}>
+        <Text style={styles.name} numberOfLines={1}>
+          {asset.name}
+        </Text>
+        <Text style={styles.patrimony} numberOfLines={1}>
+          Patrimônio {asset.assetTag}
+        </Text>
+
+        <View style={styles.locationRow}>
+          <Feather name="map-pin" size={12} color={colors.textSecondary} />
+          <Text style={styles.location} numberOfLines={1}>
+            {asset.location}
+          </Text>
         </View>
 
-        <View style={styles.infoContainer}>
-          <Text style={styles.name} numberOfLines={1}>{asset.name}</Text>
-          <Text style={styles.patrimony}>Patrimônio {asset.patrimony}</Text>
-          
-          <View style={styles.locationRow}>
-            <Feather name="map-pin" size={12} color={colors.textSecondary} />
-            <Text style={styles.location} numberOfLines={1}>{asset.location}</Text>
-          </View>
-
-          <View style={[styles.badge, { backgroundColor: statusInfo.bg }]}>
-            <Text style={[styles.badgeText, { color: statusInfo.text }]}>{statusInfo.label}</Text>
-          </View>
+        <View style={styles.badgeRow}>
+          <AssetStatusBadge status={asset.status} />
+          {asset.hasActiveServiceOrder ? (
+            <View style={styles.osBadge}>
+              <Feather name="tool" size={10} color={colors.badgeMaintenanceText} />
+              <Text style={styles.osText}>OS aberta</Text>
+            </View>
+          ) : null}
         </View>
       </View>
 
-      <Feather name="arrow-right" size={18} color={colors.textSecondary} />
-    </View>
+      <Feather name="chevron-right" size={18} color={colors.textSecondary} />
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
@@ -65,56 +82,60 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     marginBottom: spacing.sm,
   },
-  leftContent: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: spacing.md,
-    flex: 1,
-    marginRight: spacing.sm,
-  },
+  pressed: { backgroundColor: colors.surfaceHover },
   iconContainer: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: radius.sm,
     backgroundColor: colors.equipmentIconBg,
     borderWidth: 1,
     borderColor: colors.equipmentIconBorder,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
-  infoContainer: {
-    flex: 1,
-    gap: 2,
-  },
+  picture: { width: '100%', height: '100%' },
+  infoContainer: { flex: 1, gap: 2 },
   name: {
     ...typography.bodySmall,
-    fontFamily: fontFamily.mediumBody,
+    fontFamily: fontFamily.bodySemiBold,
     color: colors.textPrimary,
   },
   patrimony: {
     ...typography.label,
-    fontFamily: fontFamily.body,
     color: colors.textSecondary,
   },
   locationRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
     marginTop: 2,
   },
   location: {
     ...typography.label,
     color: colors.textSecondary,
+    flex: 1,
   },
-  badge: {
-    alignSelf: "flex-start",
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: radius.full,
+  badgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
     marginTop: spacing.xs,
+    flexWrap: 'wrap',
   },
-  badgeText: {
+  osBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
+    borderRadius: radius.full,
+    backgroundColor: colors.badgeMaintenanceBg,
+  },
+  osText: {
     fontSize: 11,
-    fontFamily: fontFamily.mediumBody,
+    lineHeight: 16,
+    fontFamily: fontFamily.bodyMedium,
+    color: colors.badgeMaintenanceText,
   },
 });
