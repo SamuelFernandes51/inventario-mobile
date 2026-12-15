@@ -12,6 +12,8 @@ export class ApiError extends Error {
 
 let accessToken: string | null = null;
 let unauthorizedHandler: (() => void) | null = null;
+let refreshHandler: (() => Promise<boolean>) | null = null;
+let refreshInFlight: Promise<boolean> | null = null;
 
 export function setAccessToken(token: string | null): void {
   accessToken = token;
@@ -19,6 +21,10 @@ export function setAccessToken(token: string | null): void {
 
 export function setUnauthorizedHandler(handler: (() => void) | null): void {
   unauthorizedHandler = handler;
+}
+
+export function setRefreshHandler(handler: (() => Promise<boolean>) | null): void {
+  refreshHandler = handler;
 }
 
 export function getApiBaseUrl(): string {
@@ -68,7 +74,11 @@ async function readBody(response: Response): Promise<unknown> {
   }
 }
 
-export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+async function request<T>(
+  path: string,
+  options: RequestOptions,
+  retryAfterRefresh: boolean,
+): Promise<T> {
   const { method = 'GET', body, formData, auth = true } = options;
 
   const headers: Record<string, string> = { Accept: 'application/json' };
@@ -93,6 +103,22 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
 
   if (response.status === 401 && auth) {
+    let refreshed = false;
+    if (retryAfterRefresh && refreshHandler) {
+      if (!refreshInFlight) {
+        refreshInFlight = Promise.resolve()
+          .then(() => refreshHandler?.() ?? false)
+          .catch(() => false)
+          .finally(() => {
+            refreshInFlight = null;
+          });
+      }
+      refreshed = await refreshInFlight;
+    }
+
+    if (refreshed) {
+      return request<T>(path, options, false);
+    }
     unauthorizedHandler?.();
   }
 
@@ -114,6 +140,10 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     throw new ApiError('Resposta inválida do servidor.', response.status);
   }
   return parsed as T;
+}
+
+export function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  return request<T>(path, options, true);
 }
 
 export function getErrorMessage(error: unknown): string {

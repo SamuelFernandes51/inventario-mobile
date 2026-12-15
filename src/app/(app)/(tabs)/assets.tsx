@@ -9,6 +9,8 @@ import { Input } from '@/components/ui/input';
 import { Chip } from '@/components/ui/Chip';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateViews';
 import { AssetCard } from '@/components/assets/AssetCard';
+import { AssetCreateForm } from '@/components/assets/AssetCreateForm';
+import { Sheet } from '@/components/ui/Sheet';
 import { useAsync } from '@/hooks/useAsync';
 import { usePermissions } from '@/hooks/usePermissions';
 import { listAssets } from '@/services/assets';
@@ -32,6 +34,7 @@ export default function AssetsScreen() {
 
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
+  const [createOpen, setCreateOpen] = useState(false);
 
   const assets = useMemo(() => data ?? [], [data]);
 
@@ -81,7 +84,7 @@ export default function AssetsScreen() {
           canManageAssets ? (
             <IconButton
               accessibilityLabel="Cadastrar novo ativo"
-              onPress={() => router.push('/new-asset')}
+              onPress={() => setCreateOpen(true)}
               icon={<Feather name="plus" size={22} color={colors.accentTitle} />}
               style={styles.addButton}
             />
@@ -108,21 +111,24 @@ export default function AssetsScreen() {
         }
       />
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.filters}
-      >
-        {FILTERS.map((item) => (
-          <Chip
-            key={item.key}
-            label={item.label}
-            count={counts[item.key]}
-            active={filter === item.key}
-            onPress={() => setFilter(item.key)}
-          />
-        ))}
-      </ScrollView>
+      <View style={styles.filtersWrapper}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.filtersScroll}
+          contentContainerStyle={styles.filters}
+        >
+          {FILTERS.map((item) => (
+            <Chip
+              key={item.key}
+              label={item.label}
+              count={counts[item.key]}
+              active={filter === item.key}
+              onPress={() => setFilter(item.key)}
+            />
+          ))}
+        </ScrollView>
+      </View>
 
       <View style={styles.listHeader}>
         <Text style={styles.listTitle}>Resultados</Text>
@@ -155,7 +161,7 @@ export default function AssetsScreen() {
                   setFilter('all');
                 }
               : canManageAssets
-                ? () => router.push('/new-asset')
+                ? () => setCreateOpen(true)
                 : undefined
           }
         />
@@ -170,6 +176,21 @@ export default function AssetsScreen() {
           />
         ))
       )}
+
+      <Sheet
+        visible={createOpen}
+        title="Cadastrar ativo"
+        onClose={() => setCreateOpen(false)}
+      >
+        {createOpen ? (
+          <AssetCreateForm
+            onSaved={() => {
+              setCreateOpen(false);
+              reload();
+            }}
+          />
+        ) : null}
+      </Sheet>
     </Screen>
   );
 }
@@ -181,9 +202,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.accentIcon,
   },
+  filtersWrapper: {
+    height: spacing.xxl + spacing.md,
+    flexGrow: 0,
+    flexShrink: 0,
+    justifyContent: 'center',
+  },
+  filtersScroll: { height: spacing.xxl + spacing.md, flexGrow: 0, flexShrink: 0 },
   filters: {
+    alignItems: 'center',
+    flexGrow: 0,
     gap: spacing.sm,
-    paddingVertical: spacing.md,
     paddingRight: spacing.xl,
   },
   listHeader: {

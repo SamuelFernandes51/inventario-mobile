@@ -8,7 +8,12 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { ApiError, setAccessToken, setUnauthorizedHandler } from '@/lib/http';
+import {
+  ApiError,
+  setAccessToken,
+  setRefreshHandler,
+  setUnauthorizedHandler,
+} from '@/lib/http';
 import { fetchMe, login as loginRequest, refresh as refreshRequest } from '@/services/auth';
 import { createUser, type CreateUserPayload } from '@/services/users';
 import type { AuthTokens, Me } from '@/types/api';
@@ -67,9 +72,11 @@ async function clearTokens(): Promise<void> {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>('restoring');
   const [user, setUser] = useState<Me | null>(null);
+  const [refreshToken, setRefreshToken] = useState<string | null>(null);
 
   const applyTokens = useCallback(async (tokens: AuthTokens) => {
     setAccessToken(tokens.accessToken);
+    setRefreshToken(tokens.refreshToken);
     await saveTokens(tokens);
     const me = await fetchMe();
     setUser(me);
@@ -78,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     setAccessToken(null);
+    setRefreshToken(null);
     setUser(null);
     setStatus('unauthenticated');
     await clearTokens();
@@ -117,6 +125,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       setAccessToken(tokens.accessToken);
+      setRefreshToken(tokens.refreshToken);
       try {
         const me = await fetchMe();
         if (!alive) return;
@@ -151,17 +160,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [applyTokens, signOut]);
 
-  // Qualquer 401 em rota autenticada encerra a sessão.
+  // Renova o token uma vez antes de encerrar uma sessão com access token expirado.
   useEffect(() => {
-    if (status !== 'authenticated') {
+    if (status !== 'authenticated' || !refreshToken) {
+      setRefreshHandler(null);
       setUnauthorizedHandler(null);
       return;
     }
+
+    setRefreshHandler(async () => {
+      try {
+        const refreshed = await refreshRequest(refreshToken);
+        const tokens = { accessToken: refreshed.accessToken, refreshToken };
+        setAccessToken(tokens.accessToken);
+        await saveTokens(tokens);
+        return true;
+      } catch {
+        return false;
+      }
+    });
     setUnauthorizedHandler(() => {
       void signOut();
     });
-    return () => setUnauthorizedHandler(null);
-  }, [status, signOut]);
+
+    return () => {
+      setRefreshHandler(null);
+      setUnauthorizedHandler(null);
+    };
+  }, [refreshToken, status, signOut]);
 
   const value = useMemo<AuthContextValue>(
     () => ({ status, user, signIn, signUp, signOut, reloadUser }),

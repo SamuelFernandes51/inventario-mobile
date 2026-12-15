@@ -23,7 +23,9 @@ export function Chip({ label, count, active = false, onPress }: ChipProps) {
         pressed && styles.pressed,
       ]}
     >
-      <Text style={[styles.label, active && styles.labelActive]}>{label}</Text>
+      <Text style={[styles.label, active && styles.labelActive]} numberOfLines={1}>
+        {label}
+      </Text>
       {typeof count === 'number' ? (
         <View style={[styles.counter, active && styles.counterActive]}>
           <Text style={[styles.count, active && styles.countActive]}>{count}</Text>
@@ -37,9 +39,12 @@ const styles = StyleSheet.create({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
+    alignSelf: 'flex-start',
+    flexGrow: 0,
+    flexShrink: 0,
     gap: spacing.sm,
+    height: 36,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
     borderRadius: radius.full,
     borderWidth: 1,
     borderColor: colors.border,

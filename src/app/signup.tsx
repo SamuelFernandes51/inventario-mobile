@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import Feather from '@expo/vector-icons/Feather';
 import { Screen } from '@/components/ui/Screen';
@@ -83,10 +76,7 @@ export default function SignupScreen() {
 
   return (
     <Screen contentStyle={styles.content}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.keyboard}
-      >
+      <View style={styles.keyboard}>
         <IconButton
           accessibilityLabel="Voltar"
           onPress={() => router.replace('/login')}
@@ -174,7 +164,7 @@ export default function SignupScreen() {
             <Text style={styles.footerLink}>Entrar</Text>
           </Pressable>
         </View>
-      </KeyboardAvoidingView>
+      </View>
     </Screen>
   );
 }

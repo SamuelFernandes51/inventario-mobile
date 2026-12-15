@@ -35,7 +35,7 @@ export function Sheet({ visible, title, onClose, children, footer }: SheetProps)
           onPress={onClose}
         />
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.keyboard}
         >
           <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
@@ -54,6 +54,7 @@ export function Sheet({ visible, title, onClose, children, footer }: SheetProps)
             <ScrollView
               style={styles.body}
               contentContainerStyle={styles.bodyContent}
+              automaticallyAdjustKeyboardInsets
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >

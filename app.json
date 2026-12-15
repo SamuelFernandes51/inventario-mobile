@@ -38,7 +38,8 @@
           "photosPermission": "Permita que o Inventário Tijuca acesse suas fotos para anexar a imagem do equipamento.",
           "cameraPermission": "Permita que o Inventário Tijuca use a câmera para fotografar o equipamento."
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
