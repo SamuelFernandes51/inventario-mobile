@@ -1,56 +1,55 @@
-# Welcome to your Expo app 👋
+# Inventário Tijuca — Aplicativo móvel
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo multiplataforma para consultar e operar o inventário de ativos de TI da Tijuca. Desenvolvido com Expo SDK 58, React Native, TypeScript e Expo Router.
 
-## Get started
+## Funcionalidades
 
-1. Install dependencies
+- Login, criação de conta e restauração de sessão; tokens são armazenados com Expo SecureStore.
+- Consulta de ativos, detalhes, categorias e imagens.
+- Cadastro, edição e desativação de ativos, com suporte a anexar fotos.
+- Registro e consulta de movimentações.
+- Abertura e acompanhamento de ordens de serviço.
 
-   ```bash
-   npm install
-   ```
+Novas contas recebem perfil de visualização. As permissões podem ser alteradas por um administrador. A recuperação de senha ainda não está disponível no aplicativo.
 
-2. Start the app
+## Pré-requisitos
 
-   ```bash
-   npx expo start
-   ```
+- Node.js e npm.
+- Backend do inventário acessível pela rede do dispositivo ou emulador.
+- Expo Go ou ambiente de desenvolvimento compatível com Expo para executar o aplicativo.
 
-In the output, you'll find options to open the app in a
+## Configuração
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Defina `EXPO_PUBLIC_URL` com a URL base da API. Crie um arquivo `.env` na raiz do projeto:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```env
+EXPO_PUBLIC_URL=http://localhost:3000
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Em um dispositivo físico ou emulador, substitua `localhost` pelo endereço IP ou hostname do computador que executa o backend, acessível pela rede usada pelo dispositivo.
 
-### Other setup steps
+## Instalação e execução
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Na raiz do projeto:
 
-## Learn more
+```bash
+npm install
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+No terminal do Expo, escolha o destino ou execute diretamente:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run android
+npm run ios
+npm run web
+```
 
-## Join the community
+## Verificações
 
-Join our community of developers creating universal apps.
+```bash
+npm run lint
+npx tsc --noEmit
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+As telas e rotas ficam em `src/app/`; componentes, serviços e contextos compartilhados ficam nas pastas correspondentes dentro de `src/`.
