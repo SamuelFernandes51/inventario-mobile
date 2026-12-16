@@ -11,6 +11,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.tijuca.inventario",
       "adaptiveIcon": {
         "backgroundColor": "#0F1729",
         "foregroundImage": "./assets/images/inventario_tijuca_icone.png"
@@ -36,14 +37,27 @@
         "expo-image-picker",
         {
           "photosPermission": "Permita que o Inventário Tijuca acesse suas fotos para anexar a imagem do equipamento.",
-          "cameraPermission": "Permita que o Inventário Tijuca use a câmera para fotografar o equipamento."
+          "cameraPermission": "Permita que o Inventário Tijuca use a câmera para fotografar o equipamento.",
+          "microphonePermission": false
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }],
+      "expo-build-properties"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "53908434-6838-49ff-9cf2-2d11aa6e582c"
+      }
     }
   }
 }
